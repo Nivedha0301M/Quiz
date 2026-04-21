@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Current Affairs Quiz</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.question { margin-bottom: 20px; }
+.correct { color: green; }
+.wrong { color: red; }
+button { margin-top: 5px; }
+</style>
+</head>
+
+<body>
+
+<h2>📚 Current Affairs Quiz</h2>
+
+<div id="quiz"></div>
+
+<script>
+
+const quizData = [
+{
+q: "1. Which authority notified additional institutions as national repositories?",
+options: ["SEBI","RBI","NBA","NITI Aayog"],
+answer: 2,
+exp: "NBA (National Biodiversity Authority) notified repositories under BD Act."
+},
+{
+q: "2. Under which section are national repositories notified?",
+options: ["Section 21","Section 39","Section 45","Section 50"],
+answer: 1,
+exp: "Section 39 of Biological Diversity Act."
+},
+{
+q: "3. Which is a newly notified repository?",
+options: ["AIIMS","CMLRE","DRDO","ISRO"],
+answer: 1,
+exp: "CMLRE Kochi is one of the repositories."
+},
+{
+q: "4. Referral Centre Bhavasagara is linked with?",
+options: ["ARI Pune","CMLRE Kochi","IISc","ICMR"],
+answer: 1,
+exp: "It is part of CMLRE."
+},
+{
+q: "5. Total national repositories?",
+options: ["15","18","20","25"],
+answer: 2,
+exp: "Total became 20."
+},
+{
+q: "6. First FMCG to cross ₹1 trillion?",
+options: ["ITC","Dabur","Amul","HUL"],
+answer: 2,
+exp: "Amul crossed ₹1 lakh crore turnover."
+},
+{
+q: "7. Amul marketing arm?",
+options: ["NABARD","GCMMF","NDDB","FCI"],
+answer: 1,
+exp: "GCMMF handles marketing."
+},
+{
+q: "8. Bank crossing ₹1 lakh crore business?",
+options: ["SBI","PNB","Saraswat Bank","HDFC"],
+answer: 2,
+exp: "Saraswat Cooperative Bank."
+},
+{
+q: "9. RPO with Braille services?",
+options: ["Delhi","Mumbai","Bhopal","Chennai"],
+answer: 2,
+exp: "Bhopal RPO launched it."
+},
+{
+q: "10. Braille services help?",
+options: ["Senior citizens","Rural","Visually impaired","Staff"],
+answer: 2,
+exp: "Designed for visually impaired."
+}
+];
+
+const quizDiv = document.getElementById("quiz");
+
+quizData.forEach((item, index) => {
+let qDiv = document.createElement("div");
+qDiv.classList.add("question");
+
+let qText = document.createElement("p");
+qText.innerHTML = item.q;
+qDiv.appendChild(qText);
+
+item.options.forEach((opt, i) => {
+let btn = document.createElement("button");
+btn.innerHTML = opt;
+
+btn.onclick = function() {
+let result = document.createElement("p");
+
+if(i === item.answer){
+result.innerHTML = "✅ Correct!";
+result.className = "correct";
+}else{
+result.innerHTML = "❌ Wrong! Correct answer: " 
++ item.options[item.answer] + "<br>Explanation: " + item.exp;
+result.className = "wrong";
+}
+
+qDiv.appendChild(result);
+};
+
+qDiv.appendChild(btn);
+});
+
+quizDiv.appendChild(qDiv);
+});
+
+</script>
+
+</body>
+</html>
